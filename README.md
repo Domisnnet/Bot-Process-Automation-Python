@@ -11,7 +11,7 @@
 ![PyAutoGUI](https://img.shields.io/badge/PyAutoGUI-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
 ![Licença MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)
-
+![Imagem Dashboard](src/assets/images/dashboard.png)
 
 > Bem-vindo ao repositório Oficial do **Bot Process Automation**! Automação de Processos por Bots em `Python` — Bot que faz login e cadastra produtos automaticamente a partir de um arquivo CSV.
 >
