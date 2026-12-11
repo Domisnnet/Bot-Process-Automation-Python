@@ -31,7 +31,7 @@ C = {
 KPI_OPTIONS = {
   "💰 Impacto Financeiro - Preco Unitario": "preco_unitario",
   "💸 Custo Operacional - Custo": "custo",
-  "📦 Volume - Codigo": "codigo"
+  "📦 Volume - Codigo": "codigo",
 }
 
 SEGMENT_COLOR = {"Todos": "#00A8FF", "Falhas": "#ff5555", "Restantes": "#22c55e"}
@@ -54,8 +54,10 @@ st.set_page_config(
 # ============================================================
 # CSS E ESTILIZACAO
 # ============================================================
+
 def logo_data_uri():
-  if not LOGO_PATH.exists(): return ""
+  if not LOGO_PATH.exists():
+    return ""
   encoded = base64.b64encode(LOGO_PATH.read_bytes()).decode("utf-8")
   return f"data:image/png;base64,{encoded}"
 
@@ -426,7 +428,7 @@ def build_histogram(df_view, kpi, titulo_kpi, segmento):
   fig.update_layout(
     title=dict(
       text=f"Distribuição de {titulo_kpi}", font=dict(size=15, color="#ffffff"), x=0.0, xanchor="left"
-    ), height=380, bargap=0.05, showlegend=False
+    ), height=380, bargap=0.05, showlegend=False,
   )
   if len(df_view) > 0:
     serie_numerica = pd.to_numeric(df_view[kpi], errors="coerce").dropna()
@@ -466,8 +468,7 @@ def build_gauge(pct):
   return fig
 
 def gerar_insight(df_view, kpi, titulo_kpi, segmento):
-  if df_view.empty:
-    return "Sem dados para gerar insight neste segmento."
+  if df_view.empty: return "Sem dados para gerar insight neste segmento."
   serie_numerica = pd.to_numeric(df_view[kpi], errors="coerce").dropna()
   if serie_numerica.empty:
     return 
@@ -579,7 +580,7 @@ def render_falhas(status):
     f"Produto atual: {status.get('atual', '-')} | Ultimo erro: {status.get('ultimo_erro', '-')}"
   )
   fails_list = status.get("falhas_lista", [])
-  if fails_list: st.dataframe(fails_list, use_container_width=True, hide_index=True)
+  if fails_list: .dataframe(fails_list, use_container_width=True, hide_index=True)
   else: st.success("Nenhuma falha ate agora.")
 
 # ============================================================
@@ -588,20 +589,23 @@ def render_falhas(status):
 render_css()
 render_header()
 render_hero()
+tabela = load_table()
 status = load_status()
 if status is None:
-  st.html("""
-    <div class="hero">
-      <h2>Bot ainda nao iniciado</h2>
-      <p>Rode no terminal: python src/app/bot_playwright.py</p>
-    </div>"""
-  )
-  st.stop()
-tabela = load_table()
+  total_csv = len(tabela)
+  status = {
+    "total": total_csv,
+    "cadastrados": 0,
+    "falhas": 0,
+    "atual": "-",
+    "status": "aguardando",
+    "ultimo_erro": "-",
+    "inicio": "-",
+    "ultima_atualizacao": "-",
+    "falhas_lista": [],
+  }
 render_kpi_cards(status, tabela)
-tab_cmd, tab_falhas = st.tabs(["🕹 Centro de Comando", "⚠️ Falhas"])
-with tab_cmd:
-  render_command_center(tabela, status)
-with tab_falhas:
-  render_falhas(status)
+tab_cmd, tab_falhas = st.tabs(["🕹 Central de Comandos", "⚠️ Falhas"])
+with tab_cmd: render_command_center(tabela, status)
+with tab_falhas: render_falhas(status)
 render_footer()
