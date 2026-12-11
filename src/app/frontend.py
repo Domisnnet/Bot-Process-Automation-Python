@@ -580,8 +580,10 @@ def render_falhas(status):
     f"Produto atual: {status.get('atual', '-')} | Ultimo erro: {status.get('ultimo_erro', '-')}"
   )
   fails_list = status.get("falhas_lista", [])
-  if fails_list: .dataframe(fails_list, use_container_width=True, hide_index=True)
-  else: st.success("Nenhuma falha ate agora.")
+  if fails_list:
+    st.dataframe(fails_list, use_container_width=True, hide_index=True)
+    else:
+    st.success("Nenhuma falha ate agora.")
 
 # ============================================================
 # FLUXO PRINCIPAL
