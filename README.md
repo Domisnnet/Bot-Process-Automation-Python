@@ -53,7 +53,7 @@
   <a href=""
     target="_blank" rel="noopener noreferrer" aria-label="Acessar a aplicação do Bot"
   >
-    <img src="/assets/images/botao.webp" height="70" alt="Acessar o Bot">
+    <img src="src/assets/images/botao.webp" height="70" alt="Acessar o Bot">
   </a>
 </div>
 
@@ -222,7 +222,7 @@ Este Projeto está Licenciado sob a:  &nbsp;![Licença MIT](https://img.shields.
     "https://github.com/Domisnnet" target="_blank" rel="noopener noreferrer" 
     aria-label="Perfil Oficial"
   >
-    <img src="/assets/images/DomisDev.png" width="90" alt="Acessar perfil GitHub">
+    <img src="src/assets/images/DomisDev.png" width="90" alt="Acessar perfil GitHub">
   </a>
 </div>
 
