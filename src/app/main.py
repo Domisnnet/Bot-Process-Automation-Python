@@ -54,8 +54,7 @@ def register_products(table):
     pyautogui.press("tab")
     pyautogui.write(cost)
     pyautogui.press("tab")
-    if not pd.isna(notes):
-      pyautogui.write(str(notes))
+    if not pd.isna(notes): pyautogui.write(str(notes))
     pyautogui.press("tab")
     pyautogui.press("enter")
     time.sleep(1)

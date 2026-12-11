@@ -8,5 +8,4 @@ try:
     x, y = pyautogui.position()
     print(f"Posicao atual: x={x}, y={y}", end="\r")
     time.sleep(0.5)
-except KeyboardInterrupt:
-  print("\nEncerrado pelo usuario.")
+except KeyboardInterrupt: print("\nEncerrado pelo usuario.")
