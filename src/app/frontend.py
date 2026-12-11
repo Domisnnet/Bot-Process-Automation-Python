@@ -576,13 +576,11 @@ def render_command_center(tabela, status):
 
 def render_falhas(status):
   st.subheader("⚠️ Falhas")
-  st.caption(
-    f"Produto atual: {status.get('atual', '-')} | Ultimo erro: {status.get('ultimo_erro', '-')}"
-  )
+  st.caption(f"Produto atual: {status.get('atual', '-')} | Ultimo erro: {status.get('ultimo_erro', '-')}")
   fails_list = status.get("falhas_lista", [])
   if fails_list:
     st.dataframe(fails_list, use_container_width=True, hide_index=True)
-    else:
+  else:
     st.success("Nenhuma falha ate agora.")
 
 # ============================================================
