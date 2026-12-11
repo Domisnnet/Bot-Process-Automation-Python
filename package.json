@@ -2,10 +2,11 @@
   "name": "bot-process-automation-python",
   "version": "1.0.0",
   "description": "Automacao de Processos por Bots em Python - Bot que faz login e cadastra produtos automaticamente a partir de um arquivo CSV.",
-  "main": "main.py",
+  "main": "src/app/main.py",
   "scripts": {
-    "start": "python main.py",
-    "coords": "python get_position.py"
+    "start": "python src/app/bot_playwright.py",
+    "coords": "python src/app/get_position.py",
+    "dashboard": "streamlit run src/app/frontend.py"
   },
   "repository": {
     "type": "git",
@@ -14,6 +15,7 @@
   "keywords": [
     "python",
     "rpa",
+    "playwright",
     "pyautogui",
     "pandas",
     "automation",
