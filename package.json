@@ -1,0 +1,24 @@
+{
+  "name": "bot-process-automation-python",
+  "version": "1.0.0",
+  "description": "Automacao de Processos por Bots em Python - Bot que faz login e cadastra produtos automaticamente a partir de um arquivo CSV.",
+  "main": "main.py",
+  "scripts": {
+    "start": "python main.py",
+    "coords": "python get_position.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Domisnnet/Bot-Process-Automation-Python.git"
+  },
+  "keywords": [
+    "python",
+    "rpa",
+    "pyautogui",
+    "pandas",
+    "automation",
+    "bot"
+  ],
+  "author": "DomisDev",
+  "license": "MIT"
+}
